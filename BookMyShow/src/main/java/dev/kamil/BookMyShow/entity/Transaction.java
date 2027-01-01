@@ -1,12 +1,19 @@
 package dev.kamil.BookMyShow.entity;
 
-import java.util.List;
+import dev.kamil.BookMyShow.entity.constants.PaymentMode;
+import dev.kamil.BookMyShow.entity.constants.TransactionPaymentStatus;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 
+@Entity
 public class Transaction extends BaseModel {
     private double transactionAmount;
-    private PaymentStatus paymentStatus;
+    @Enumerated(EnumType.ORDINAL)
+    private TransactionPaymentStatus transactionPaymentStatus;
     private String referenceNumber;
-    private List<PaymentMode> paymentModeList;
+    @Enumerated(EnumType.ORDINAL)
+    private PaymentMode paymentMode;
 
     public double getTransactionAmount() {
         return transactionAmount;
@@ -16,12 +23,12 @@ public class Transaction extends BaseModel {
         this.transactionAmount = transactionAmount;
     }
 
-    public PaymentStatus getPaymentStatus() {
-        return paymentStatus;
+    public TransactionPaymentStatus getTransactionPaymentStatus() {
+        return transactionPaymentStatus;
     }
 
-    public void setPaymentStatus(PaymentStatus paymentStatus) {
-        this.paymentStatus = paymentStatus;
+    public void setTransactionPaymentStatus(TransactionPaymentStatus transactionPaymentStatus) {
+        this.transactionPaymentStatus = transactionPaymentStatus;
     }
 
     public String getReferenceNumber() {
@@ -32,11 +39,11 @@ public class Transaction extends BaseModel {
         this.referenceNumber = referenceNumber;
     }
 
-    public List<PaymentMode> getPaymentModeList() {
-        return paymentModeList;
+    public PaymentMode getPaymentMode() {
+        return paymentMode;
     }
 
-    public void setPaymentModeList(List<PaymentMode> paymentModeList) {
-        this.paymentModeList = paymentModeList;
+    public void setPaymentMode(PaymentMode paymentMode) {
+        this.paymentMode = paymentMode;
     }
 }

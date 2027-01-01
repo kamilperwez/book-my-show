@@ -1,11 +1,14 @@
 package dev.kamil.BookMyShow.entity;
 
-import java.util.List;
+import jakarta.persistence.Entity;
+import jakarta.persistence.OneToMany;
 
+import java.util.List;
+@Entity
 public class City extends BaseModel{
     private String cityName;
+    @OneToMany
     private List<Theatre> theatreList;
-
     public String getCityName() {
         return cityName;
     }

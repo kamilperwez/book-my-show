@@ -1,10 +1,16 @@
 package dev.kamil.BookMyShow.entity;
 
-import java.util.List;
+import dev.kamil.BookMyShow.entity.constants.Features;
+import jakarta.persistence.*;
 
+import java.util.List;
+@Entity
 public class Auditorium extends BaseModel{
     private String auditoriumName;
+    @OneToMany
     private List<Seat> seats;
+    @Enumerated(EnumType.ORDINAL)
+    @ElementCollection
     private List<Features> features;
 
     public String getAuditoriumName() {

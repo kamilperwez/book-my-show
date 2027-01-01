@@ -1,4 +1,4 @@
-package dev.kamil.BookMyShow.entity;
+package dev.kamil.BookMyShow.entity.constants;
 
 public enum TicketStatus {
     BOOKED,

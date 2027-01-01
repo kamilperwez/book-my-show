@@ -1,22 +1,30 @@
 package dev.kamil.BookMyShow.entity;
 
+import dev.kamil.BookMyShow.entity.constants.Features;
+import jakarta.persistence.*;
+
 import java.time.LocalDateTime;
 import java.util.List;
-
+@Entity
 public class Show extends BaseModel{
-    private  Movie m;
+    @ManyToOne
+    private  Movie movie;
     private LocalDateTime startTime;
     private LocalDateTime endTime;
+    @ManyToOne
     private Auditorium auditorium;
+    @OneToMany
     private List<ShowSeat> showSeatList;
+    @Enumerated(EnumType.ORDINAL)
+    @ElementCollection
     private List<Features> featuresList;
 
     public Movie getM() {
-        return m;
+        return movie;
     }
 
     public void setM(Movie m) {
-        this.m = m;
+        this.movie = m;
     }
 
     public LocalDateTime getStartTime() {
